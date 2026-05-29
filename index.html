@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Phrasal Verbs — CPGE Anglais</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f5f2eb;--bg2:#edeae0;--ink:#1a1814;--ink2:#4a4640;--ink3:#8a8480;
+    --accent:#c8411a;--accent2:#e8631e;--gold:#b8890a;--green:#2a7a4a;
+    --blue:#1a4a8a;--purple:#6a3a8a;--teal:#1a7a6a;--orange:#c87010;
+    --card:#faf8f4;--border:#d8d4ca;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.65}
+
+  nav{background:var(--ink);padding:0 2rem;display:flex;align-items:center;gap:2rem;height:52px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+  nav .logo{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--accent2);white-space:nowrap}
+  nav .nav-links{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+  nav .nav-links::-webkit-scrollbar{display:none}
+  nav a.nav-link{color:#c8c4bc;text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:0 .85rem;height:52px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+  nav a.nav-link:hover{color:#fff;border-bottom-color:var(--accent2)}
+  nav a.nav-link.active{color:var(--accent2);border-bottom-color:var(--accent2)}
+
+  .hero{background:var(--ink);color:#f5f2eb;padding:4rem 2rem 3rem;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,65,26,.04) 40px,rgba(200,65,26,.04) 41px)}
+  .hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2rem,5vw,3.2rem);margin-bottom:.5rem;position:relative}
+  .hero h1 em{font-style:italic;color:var(--accent2)}
+  .hero p{max-width:650px;margin:0 auto;color:#a8a49c;font-size:.95rem;position:relative}
+  .hero .tag{display:inline-block;background:var(--accent);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .7rem;border-radius:2px;margin-bottom:1rem;position:relative}
+
+  .progress-bar{background:var(--bg2);padding:1rem 2rem;display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--border);font-size:.8rem;color:var(--ink3)}
+  .progress-track{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .5s ease;width:0%}
+  .progress-label{font-weight:600;color:var(--accent);min-width:3rem;text-align:right}
+
+  .container{max-width:940px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+
+  .module-tabs{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+  .module-tab{padding:.5rem 1.1rem;border:2px solid var(--border);background:var(--card);border-radius:4px;font-size:.81rem;font-weight:600;cursor:pointer;color:var(--ink2);transition:all .2s}
+  .module-tab:hover{border-color:var(--accent);color:var(--accent)}
+  .module-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .module-panel{display:none}
+  .module-panel.active{display:block;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .section-header{margin-bottom:1.5rem}
+  .section-header .eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem}
+  .section-header h2{font-family:'DM Serif Display',serif;font-size:1.8rem;line-height:1.2}
+  .section-header p{color:var(--ink2);margin-top:.5rem;font-size:.93rem}
+
+  .explain-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:6px;padding:1.4rem 1.6rem;margin-bottom:1.2rem}
+  .explain-card.blue{border-left-color:var(--blue)}
+  .explain-card.green{border-left-color:var(--green)}
+  .explain-card.purple{border-left-color:var(--purple)}
+  .explain-card.orange{border-left-color:var(--orange)}
+  .explain-card.teal{border-left-color:var(--teal)}
+  .explain-card h3{font-family:'DM Serif Display',serif;font-size:1.15rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+  .num{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-family:'DM Sans',sans-serif;font-weight:700;flex-shrink:0;color:#fff}
+  .num.red{background:var(--accent)}.num.blue{background:var(--blue)}.num.green{background:var(--green)}.num.purple{background:var(--purple)}.num.teal{background:var(--teal)}.num.orange{background:var(--orange)}
+  .explain-card p{color:var(--ink2);font-size:.92rem;margin-top:.4rem}
+  .explain-card .ex{margin-top:.8rem;font-size:.91rem;color:var(--ink2);line-height:1.95}
+  .explain-card .ex em{color:var(--ink3);font-style:italic}
+  .explain-card .ex strong{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:.87rem}
+
+  /* PV CARDS — colour coded by particle */
+  .pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin:1.2rem 0 2rem}
+  .pv-card{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .pv-card .pvc-head{padding:.65rem 1rem;display:flex;align-items:center;gap:.5rem}
+  .pv-card .pvc-pv{font-family:'JetBrains Mono',monospace;font-size:.92rem;font-weight:700;color:#fff}
+  .pv-card .pvc-fr{font-size:.8rem;color:rgba(255,255,255,.75);margin-left:.3rem;font-style:italic}
+  .pv-card .pvc-body{padding:.9rem 1rem}
+  .pv-card .pvc-sense{font-size:.82rem;color:var(--ink2);margin-bottom:.5rem;line-height:1.6}
+  .pv-card .pvc-ex{background:var(--bg2);border-radius:4px;padding:.45rem .7rem;font-size:.82rem;font-style:italic;color:var(--ink3);margin-bottom:.3rem;line-height:1.5}
+  .pv-card .pvc-note{font-size:.76rem;color:var(--ink3);font-style:italic;margin-top:.4rem;padding:.3rem .6rem;background:var(--bg2);border-radius:3px;border-left:2px solid var(--gold)}
+
+  /* particle colour headers */
+  .pc-up{background:var(--blue)}
+  .pc-out{background:var(--green)}
+  .pc-off{background:var(--accent)}
+  .pc-down{background:var(--purple)}
+  .pc-on{background:var(--teal)}
+  .pc-in{background:var(--orange)}
+  .pc-through{background:#5a3a1a}
+  .pc-over{background:#4a6a1a}
+
+  /* SEPARABLE / INSEPARABLE table */
+  .sep-table{width:100%;border-collapse:collapse;margin:1rem 0 1.8rem;font-size:.83rem}
+  .sep-table th{padding:.65rem .9rem;text-align:left;font-size:.71rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .sep-table th:nth-child(1){background:var(--blue);color:#fff;width:25%}
+  .sep-table th:nth-child(2){background:var(--green);color:#fff;width:20%}
+  .sep-table th:nth-child(3){background:var(--accent);color:#fff;width:55%}
+  .sep-table td{padding:.75rem .9rem;border-bottom:1px solid var(--border);vertical-align:middle}
+  .sep-table tr:last-child td{border-bottom:none}
+  .sep-table td:nth-child(1){background:#eef4ff;font-family:'JetBrains Mono',monospace;font-size:.83rem;color:var(--blue);font-weight:600}
+  .sep-table td:nth-child(2){font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:700;text-align:center}
+  .sep-table td.sep{background:#f0fff8;color:var(--green)}
+  .sep-table td.insep{background:#fff5f0;color:var(--accent)}
+  .sep-table td:nth-child(3){background:var(--bg2);font-style:italic;color:var(--ink3);font-size:.83rem;line-height:1.7}
+
+  .tip-box{background:#fffbf0;border:1px solid #e8d080;border-left:4px solid var(--gold);border-radius:6px;padding:1rem 1.3rem;margin:1rem 0 1.5rem;font-size:.88rem;color:#5a4a10;display:flex;gap:.7rem;align-items:flex-start}
+  .warn-box{background:#fff5f0;border:1px solid #f0b090;border-left:4px solid var(--accent);border-radius:6px;padding:1rem 1.3rem;margin:1rem 0 1.5rem;font-size:.88rem;color:#5a2010;display:flex;gap:.7rem}
+  .tip-icon{font-size:1.1rem;flex-shrink:0;margin-top:.1rem}
+
+  h3.synth-title{font-family:'DM Serif Display',serif;font-size:1.2rem;margin:1.5rem 0 .8rem;color:var(--blue)}
+  .divider{border:none;border-top:2px solid var(--border);margin:2.5rem 0}
+
+  .exercise-block{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:2rem}
+  .exercise-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:.9rem 1.4rem;display:flex;align-items:center;gap:.8rem}
+  .exercise-header .step-badge{background:var(--ink);color:#f5f2eb;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .65rem;border-radius:3px}
+  .exercise-header h4{font-size:.9rem;font-weight:600}
+  .exercise-body{padding:1.4rem}
+
+  .quiz-item{margin-bottom:1.4rem;padding-bottom:1.4rem;border-bottom:1px solid var(--border)}
+  .quiz-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+  .quiz-item .q-num{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:.3rem}
+  .quiz-item .q-text{font-size:.92rem;color:var(--ink);margin-bottom:.5rem;line-height:1.5}
+  .quiz-item .q-hint{font-size:.78rem;color:var(--ink3);font-style:italic;margin-bottom:.6rem}
+
+  .mcq-options{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.5rem}
+  .mcq-opt{display:flex;align-items:center;gap:.6rem;padding:.5rem .9rem;border:2px solid var(--border);border-radius:4px;cursor:pointer;transition:all .2s;font-size:.88rem;color:var(--ink2);background:var(--bg)}
+  .mcq-opt:hover{border-color:var(--accent);color:var(--ink);background:#fff}
+  .mcq-opt.selected{border-color:var(--accent);background:#fff5f2;color:var(--accent)}
+  .mcq-opt.correct{border-color:var(--green);background:#f0fff4;color:var(--green)}
+  .mcq-opt.incorrect{border-color:#c0392b;background:#fff5f5;color:#c0392b}
+
+  .blank-input{font-family:'JetBrains Mono',monospace;font-size:.88rem;border:2px solid var(--border);background:var(--bg);border-radius:4px;padding:.3rem .6rem;min-width:180px;color:var(--ink);outline:none;transition:border-color .2s}
+  .blank-input:focus{border-color:var(--accent)}
+  .blank-input.correct{border-color:var(--green);background:#f0fff4}
+  .blank-input.incorrect{border-color:#c0392b;background:#fff5f5}
+
+  .theme-input{width:100%;border:2px solid var(--border);border-radius:4px;padding:.6rem .8rem;font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--ink);background:var(--bg);resize:vertical;min-height:52px;outline:none;transition:border-color .2s;line-height:1.5}
+  .theme-input:focus{border-color:var(--accent)}
+
+  .feedback{margin-top:.5rem;font-size:.82rem;padding:.4rem .8rem;border-radius:4px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:#f0fff4;color:#2a7a4a;border-left:3px solid var(--green)}
+  .feedback.ko{background:#fff5f5;color:#c0392b;border-left:3px solid #c0392b}
+  .feedback .al{font-weight:600}
+
+  .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.3rem;border-radius:4px;font-size:.84rem;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent2)}
+  .btn-ghost{background:transparent;border:2px solid var(--border);color:var(--ink2)}
+  .btn-ghost:hover{border-color:var(--ink2);color:var(--ink)}
+  .btn-group{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+
+  .score-block{text-align:center;padding:1.5rem;border-top:1px solid var(--border);display:none}
+  .score-block.show{display:block}
+  .score-number{font-family:'DM Serif Display',serif;font-size:3rem;color:var(--accent);line-height:1}
+  .score-label{font-size:.85rem;color:var(--ink3);margin-top:.3rem}
+  .score-msg{font-size:.92rem;font-weight:600;margin-top:.5rem}
+
+  .module-nav{display:flex;justify-content:space-between;margin-top:2.5rem;gap:1rem}
+
+  @media(max-width:600px){.container{padding:1.5rem 1rem 3rem}.hero{padding:2.5rem 1.2rem 2rem}.pv-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">CPGE Anglais</div>
+  <div class="nav-links">
+    <a href="#" class="nav-link active" onclick="showMod('principe',this)">Principe</a>
+    <a href="#" class="nav-link" onclick="showMod('up',this)">UP / OUT / OFF</a>
+    <a href="#" class="nav-link" onclick="showMod('down',this)">DOWN / ON / IN</a>
+    <a href="#" class="nav-link" onclick="showMod('pratique',this)">Pratique</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">Points de friction français / anglais</div>
+  <h1>Les <em>Phrasal Verbs</em></h1>
+  <p>Un verbe simple + une particule = un sens souvent imprévisible. On ne les traduit pas — on les apprend en contexte. Mais les particules ont une logique qu'on peut exploiter.</p>
+</div>
+
+<div class="progress-bar">
+  <span>Progression globale</span>
+  <div class="progress-track"><div class="progress-fill" id="globalProgress"></div></div>
+  <span class="progress-label" id="progressLabel">0%</span>
+</div>
+
+<div class="container">
+
+  <div class="module-tabs">
+    <button class="module-tab active" onclick="showMod('principe',this)">① Principe</button>
+    <button class="module-tab" onclick="showMod('up',this)">② UP / OUT / OFF</button>
+    <button class="module-tab" onclick="showMod('down',this)">③ DOWN / ON / IN</button>
+    <button class="module-tab" onclick="showMod('pratique',this)">④ Pratique</button>
+  </div>
+
+  <!-- ═══ MODULE 1 — PRINCIPE ═══════════════════════════════ -->
+  <div id="mod-principe" class="module-panel active">
+    <div class="section-header">
+      <div class="eyebrow">Module 1 — La mécanique</div>
+      <h2>Comment fonctionnent les phrasal verbs ?</h2>
+      <p>Un phrasal verb = un verbe + une particule (adverbe ou préposition). Le sens du tout est souvent différent de la somme des parties. La particule n'est pas un détail — elle change tout.</p>
+    </div>
+
+    <div class="explain-card">
+      <h3><span class="num red">!</span> Pourquoi c'est difficile</h3>
+      <p>Le même verbe change de sens selon la particule. Et la même particule change de sens selon le verbe. Il n'y a pas de règle absolue — mais les particules ont des <em>tendances</em> de sens qu'on peut exploiter.</p>
+      <div class="ex">
+        <em>to give</em> → donner<br>
+        <em>to give <strong>up</strong></em> → abandonner<br>
+        <em>to give <strong>out</strong></em> → distribuer / s'épuiser<br>
+        <em>to give <strong>away</strong></em> → révéler un secret / donner gratuitement<br>
+        <em>to give <strong>in</strong></em> → céder, capituler
+      </div>
+    </div>
+
+    <div class="explain-card blue">
+      <h3><span class="num blue">1</span> Séparable vs inséparable — la règle clé</h3>
+      <p>Certains phrasal verbs peuvent être <strong>séparés</strong> par le complément d'objet. D'autres ne le peuvent pas. Et quand le COD est un <strong>pronom</strong>, il se place toujours ENTRE le verbe et la particule (si le PV est séparable).</p>
+      <div class="ex">
+        <strong>Séparable :</strong><br>
+        <em>She turned off the light.</em> ✅ | <em>She turned the light off.</em> ✅<br>
+        <em>She turned it off.</em> ✅ | ❌ <em>She turned off it.</em><br><br>
+        <strong>Inséparable :</strong><br>
+        <em>She looks after her sister.</em> ✅ | <em>She looks after her.</em> ✅<br>
+        ❌ <em>She looks her sister after.</em>
+      </div>
+    </div>
+
+    <div class="explain-card green">
+      <h3><span class="num green">2</span> La logique des particules</h3>
+      <div class="ex">
+        <strong>UP</strong> → achèvement, intensification, ascension<br>
+        <strong>OUT</strong> → extériorité, épuisement, révélation<br>
+        <strong>OFF</strong> → séparation, départ, arrêt<br>
+        <strong>DOWN</strong> → diminution, défaite, enregistrement<br>
+        <strong>ON</strong> → continuation, maintien<br>
+        <strong>IN</strong> → inclusion, intégration, soumission<br>
+        <strong>THROUGH</strong> → traversée, achèvement, connexion<br>
+        <strong>OVER</strong> → répétition, examen, dominance
+      </div>
+    </div>
+
+    <h3 class="synth-title">📋 Séparable vs inséparable — les cas à connaître</h3>
+    <table class="sep-table">
+      <tr><th>Phrasal verb</th><th>Séparable ?</th><th>Exemples</th></tr>
+      <tr><td>turn off</td><td class="sep">OUI ✅</td><td><em>Turn off the light / Turn the light off / Turn it off.</em></td></tr>
+      <tr><td>give up</td><td class="sep">OUI ✅</td><td><em>Give up smoking / Give smoking up / Give it up.</em></td></tr>
+      <tr><td>put off</td><td class="sep">OUI ✅</td><td><em>Put off the meeting / Put the meeting off / Put it off.</em></td></tr>
+      <tr><td>bring up</td><td class="sep">OUI ✅</td><td><em>Bring up the issue / Bring the issue up / Bring it up.</em></td></tr>
+      <tr><td>look after</td><td class="insep">NON ❌</td><td><em>Look after the children / Look after them.</em> (jamais: look them after)</td></tr>
+      <tr><td>look for</td><td class="insep">NON ❌</td><td><em>Look for a job / Look for it.</em> (jamais: look a job for)</td></tr>
+      <tr><td>run into</td><td class="insep">NON ❌</td><td><em>Run into an old friend / Run into her.</em></td></tr>
+      <tr><td>come across</td><td class="insep">NON ❌</td><td><em>Come across an interesting article / Come across it.</em></td></tr>
+    </table>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>La règle du pronom — toujours au milieu :</strong><br>
+      Si le COD est un pronom (it, them, him…), il se place TOUJOURS entre le verbe et la particule, pour les PV séparables.<br>
+      ❌ <em>Turn off it.</em> → ✅ <em>Turn it off.</em><br>
+      ❌ <em>Give up it.</em> → ✅ <em>Give it up.</em></div>
+    </div>
+
+    <div class="warn-box">
+      <span class="tip-icon">⚠️</span>
+      <div><strong>Registre :</strong> Les phrasal verbs appartiennent globalement au registre courant ou familier. Dans un essai formel, on préfèrera souvent le verbe d'origine latine équivalent :<br>
+      <em>give up → abandon | carry out → implement | put off → postpone | find out → discover | bring up → raise</em></div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 1</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Le principe — identifier la bonne structure</h4></div>
+      <div class="exercise-body">
+        <div id="ex-principe-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('principe')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('principe')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-principe-formation"></div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <span></span>
+      <button class="btn btn-primary" onclick="showMod('up',document.querySelectorAll('.module-tab')[1])">Suivant : UP / OUT / OFF →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 2 — UP / OUT / OFF ════════════════════════ -->
+  <div id="mod-up" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 2 — Les particules les plus fréquentes</div>
+      <h2>UP · OUT · OFF</h2>
+      <p>Ces trois particules couvrent la majorité des phrasal verbs courants. Chacune a une logique de base qu'on peut utiliser pour deviner ou mémoriser le sens.</p>
+    </div>
+
+    <div class="explain-card blue">
+      <h3><span class="num blue">UP</span> Achèvement · Intensification · Ascension</h3>
+      <p>UP exprime souvent l'idée qu'une action est <strong>menée à son terme</strong>, ou qu'elle <strong>augmente en intensité</strong>.</p>
+    </div>
+
+    <div class="pv-grid">
+      <div class="pv-card">
+        <div class="pvc-head pc-up"><span class="pvc-pv">give up</span><span class="pvc-fr">abandonner</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Abandonner, renoncer à quelque chose</div>
+          <div class="pvc-ex">She gave up smoking after twenty years.</div>
+          <div class="pvc-ex">He gave up on the project when funding was cut.</div>
+          <div class="pvc-note">Équivalent formel : to abandon, to renounce</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-up"><span class="pvc-pv">bring up</span><span class="pvc-fr">soulever / élever</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">① Soulever un sujet ② Élever un enfant</div>
+          <div class="pvc-ex">She brought up an important point during the meeting.</div>
+          <div class="pvc-ex">He was brought up by his grandparents.</div>
+          <div class="pvc-note">raise (formel) = bring up</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-up"><span class="pvc-pv">come up with</span><span class="pvc-fr">trouver / proposer</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Trouver, proposer (une idée, une solution)</div>
+          <div class="pvc-ex">She came up with a brilliant solution.</div>
+          <div class="pvc-ex">Can you come up with a better argument?</div>
+          <div class="pvc-note">Inséparable | Équivalent : to devise, to propose</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-up"><span class="pvc-pv">make up</span><span class="pvc-fr">inventer / constituer</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">① Inventer, fabriquer ② Constituer, former</div>
+          <div class="pvc-ex">He made up an excuse for being late.</div>
+          <div class="pvc-ex">Women make up 40% of the workforce.</div>
+          <div class="pvc-note">to fabricate / to constitute (formel)</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-up"><span class="pvc-pv">end up</span><span class="pvc-fr">finir par</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Finir par, se retrouver dans une situation</div>
+          <div class="pvc-ex">He ended up losing his job after the scandal.</div>
+          <div class="pvc-ex">They ended up agreeing on a compromise.</div>
+          <div class="pvc-note">Inséparable | Très fréquent en essai</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-up"><span class="pvc-pv">set up</span><span class="pvc-fr">créer / établir</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Créer, établir, mettre en place</div>
+          <div class="pvc-ex">The government set up a commission to investigate.</div>
+          <div class="pvc-ex">She set up her own business at 30.</div>
+          <div class="pvc-note">to establish / to create (formel)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="explain-card green">
+      <h3><span class="num green">OUT</span> Extériorité · Révélation · Épuisement</h3>
+      <p>OUT exprime souvent l'idée de <strong>sortir</strong> quelque chose, de le <strong>révéler</strong>, ou de l'<strong>épuiser</strong>.</p>
+    </div>
+
+    <div class="pv-grid">
+      <div class="pv-card">
+        <div class="pvc-head pc-out"><span class="pvc-pv">find out</span><span class="pvc-fr">découvrir / apprendre</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Découvrir, apprendre une information</div>
+          <div class="pvc-ex">She found out that he had lied to her.</div>
+          <div class="pvc-ex">Did you find out who was responsible?</div>
+          <div class="pvc-note">to discover / to learn (formel)</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-out"><span class="pvc-pv">carry out</span><span class="pvc-fr">mener / réaliser</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Mener à bien, réaliser, exécuter</div>
+          <div class="pvc-ex">The government carried out a major reform.</div>
+          <div class="pvc-ex">Scientists carried out extensive research.</div>
+          <div class="pvc-note">to implement / to conduct (formel) — très utile en essai</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-out"><span class="pvc-pv">point out</span><span class="pvc-fr">signaler / souligner</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Signaler, attirer l'attention sur</div>
+          <div class="pvc-ex">She pointed out a major flaw in the argument.</div>
+          <div class="pvc-ex">As the report points out, inequality is rising.</div>
+          <div class="pvc-note">to highlight / to note / to underline (formel)</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-out"><span class="pvc-pv">rule out</span><span class="pvc-fr">exclure</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Exclure une possibilité, éliminer</div>
+          <div class="pvc-ex">The minister ruled out any tax increases.</div>
+          <div class="pvc-ex">We cannot rule out the possibility of failure.</div>
+          <div class="pvc-note">to exclude / to dismiss (formel)</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-out"><span class="pvc-pv">run out of</span><span class="pvc-fr">manquer de / épuiser</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Manquer de, être à court de</div>
+          <div class="pvc-ex">The government is running out of options.</div>
+          <div class="pvc-ex">We ran out of time before finishing.</div>
+          <div class="pvc-note">Inséparable | to exhaust, to deplete (formel)</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-out"><span class="pvc-pv">stand out</span><span class="pvc-fr">se démarquer</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Se distinguer, se démarquer</div>
+          <div class="pvc-ex">Her argument stood out for its clarity.</div>
+          <div class="pvc-ex">One issue stands out above the rest.</div>
+          <div class="pvc-note">Inséparable | to stand out = être remarquable</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="explain-card">
+      <h3><span class="num red">OFF</span> Séparation · Arrêt · Départ</h3>
+      <p>OFF exprime souvent l'idée de <strong>couper</strong>, d'<strong>arrêter</strong>, de <strong>partir</strong> ou de <strong>reporter</strong>.</p>
+    </div>
+
+    <div class="pv-grid">
+      <div class="pv-card">
+        <div class="pvc-head pc-off"><span class="pvc-pv">put off</span><span class="pvc-fr">reporter / décourager</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">① Reporter, remettre à plus tard ② Décourager, rebuter</div>
+          <div class="pvc-ex">The meeting was put off until next week.</div>
+          <div class="pvc-ex">The aggressive approach put many people off.</div>
+          <div class="pvc-note">to postpone / to deter (formel)</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-off"><span class="pvc-pv">call off</span><span class="pvc-fr">annuler</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Annuler quelque chose de prévu</div>
+          <div class="pvc-ex">They called off the strike at the last minute.</div>
+          <div class="pvc-ex">The match was called off due to heavy rain.</div>
+          <div class="pvc-note">to cancel / to abort (formel)</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-off"><span class="pvc-pv">lay off</span><span class="pvc-fr">licencier</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Licencier, mettre à pied (économique)</div>
+          <div class="pvc-ex">The company laid off 500 workers last month.</div>
+          <div class="pvc-ex">Thousands were laid off during the crisis.</div>
+          <div class="pvc-note">to make redundant / to dismiss (formel)</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-off"><span class="pvc-pv">trigger off / set off</span><span class="pvc-fr">déclencher</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Déclencher, provoquer</div>
+          <div class="pvc-ex">The scandal triggered off a wave of protests.</div>
+          <div class="pvc-ex">Rising prices set off a series of strikes.</div>
+          <div class="pvc-note">to trigger / to spark / to provoke (formel)</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 2</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>UP / OUT / OFF — identifier le bon phrasal verb</h4></div>
+      <div class="exercise-body">
+        <div id="ex-up-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('up')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('up')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-up-formation"></div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('principe',document.querySelectorAll('.module-tab')[0])">← Principe</button>
+      <button class="btn btn-primary" onclick="showMod('down',document.querySelectorAll('.module-tab')[2])">Suivant : DOWN / ON / IN →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 3 — DOWN / ON / IN ═══════════════════════ -->
+  <div id="mod-down" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 3 — Les autres particules essentielles</div>
+      <h2>DOWN · ON · IN · THROUGH · OVER</h2>
+    </div>
+
+    <div class="explain-card purple">
+      <h3><span class="num purple">DOWN</span> Diminution · Enregistrement · Défaite</h3>
+    </div>
+
+    <div class="pv-grid">
+      <div class="pv-card">
+        <div class="pvc-head pc-down"><span class="pvc-pv">break down</span><span class="pvc-fr">tomber en panne / s'effondrer</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">① Tomber en panne ② S'effondrer (négociation, système)</div>
+          <div class="pvc-ex">Negotiations broke down after three days.</div>
+          <div class="pvc-ex">The car broke down on the motorway.</div>
+          <div class="pvc-note">to collapse / to fail (formel)</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-down"><span class="pvc-pv">cut down (on)</span><span class="pvc-fr">réduire</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Réduire, diminuer la quantité de</div>
+          <div class="pvc-ex">The government cut down spending significantly.</div>
+          <div class="pvc-ex">We need to cut down on carbon emissions.</div>
+          <div class="pvc-note">to reduce / to decrease (formel)</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-down"><span class="pvc-pv">slow down</span><span class="pvc-fr">ralentir</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Ralentir, perdre de la vitesse ou de l'intensité</div>
+          <div class="pvc-ex">Economic growth has slowed down considerably.</div>
+          <div class="pvc-ex">The reform slowed down due to political opposition.</div>
+          <div class="pvc-note">to decelerate / to moderate (formel)</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-down"><span class="pvc-pv">write down / note down</span><span class="pvc-fr">noter</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Écrire, consigner par écrit</div>
+          <div class="pvc-ex">She wrote down the key figures from the report.</div>
+          <div class="pvc-ex">Note down the main arguments before writing.</div>
+          <div class="pvc-note">to record / to note (formel)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="explain-card teal">
+      <h3><span class="num teal">ON</span> Continuation · Maintien</h3>
+    </div>
+
+    <div class="pv-grid">
+      <div class="pv-card">
+        <div class="pvc-head pc-on"><span class="pvc-pv">carry on</span><span class="pvc-fr">continuer</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Continuer, poursuivre malgré les obstacles</div>
+          <div class="pvc-ex">The company carried on despite the recession.</div>
+          <div class="pvc-ex">She carried on working after the deadline.</div>
+          <div class="pvc-note">to continue / to persist (formel)</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-on"><span class="pvc-pv">rely on</span><span class="pvc-fr">compter sur / dépendre de</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Compter sur, faire confiance à, dépendre de</div>
+          <div class="pvc-ex">The economy relies on foreign investment.</div>
+          <div class="pvc-ex">You can rely on her to deliver results.</div>
+          <div class="pvc-note">Inséparable | to depend on / to count on (formel)</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-on"><span class="pvc-pv">take on</span><span class="pvc-fr">assumer / embaucher</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">① Assumer des responsabilités ② Embaucher</div>
+          <div class="pvc-ex">She took on more responsibilities last year.</div>
+          <div class="pvc-ex">The firm took on twenty new graduates.</div>
+          <div class="pvc-note">to assume / to employ / to recruit (formel)</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-on"><span class="pvc-pv">focus on</span><span class="pvc-fr">se concentrer sur</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Se concentrer sur, mettre l'accent sur</div>
+          <div class="pvc-ex">The report focuses on three main issues.</div>
+          <div class="pvc-ex">We need to focus on long-term solutions.</div>
+          <div class="pvc-note">Inséparable | to concentrate on / to address (formel)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="explain-card orange">
+      <h3><span class="num orange">IN / THROUGH / OVER</span></h3>
+    </div>
+
+    <div class="pv-grid">
+      <div class="pv-card">
+        <div class="pvc-head pc-in"><span class="pvc-pv">give in</span><span class="pvc-fr">céder / capituler</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Céder, capituler, abandonner la résistance</div>
+          <div class="pvc-ex">The government gave in to public pressure.</div>
+          <div class="pvc-ex">After hours of negotiation, he finally gave in.</div>
+          <div class="pvc-note">to yield / to capitulate / to concede (formel)</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-in"><span class="pvc-pv">result in</span><span class="pvc-fr">entraîner / aboutir à</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Entraîner, avoir pour résultat</div>
+          <div class="pvc-ex">The crisis resulted in massive job losses.</div>
+          <div class="pvc-ex">The negotiations resulted in a compromise.</div>
+          <div class="pvc-note">Inséparable | to lead to / to cause (formel)</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-through"><span class="pvc-pv">go through</span><span class="pvc-fr">traverser / subir</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Traverser, subir, vivre (une expérience difficile)</div>
+          <div class="pvc-ex">The country went through a severe economic crisis.</div>
+          <div class="pvc-ex">She went through a difficult divorce last year.</div>
+          <div class="pvc-note">Inséparable | to undergo / to experience (formel)</div>
+        </div>
+      </div>
+      <div class="pv-card">
+        <div class="pvc-head pc-over"><span class="pvc-pv">get over</span><span class="pvc-fr">surmonter / se remettre de</span></div>
+        <div class="pvc-body">
+          <div class="pvc-sense">Surmonter, se remettre d'une difficulté</div>
+          <div class="pvc-ex">It took years to get over the financial crisis.</div>
+          <div class="pvc-ex">She got over the disappointment quickly.</div>
+          <div class="pvc-note">Inséparable | to recover from / to overcome (formel)</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 3</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>DOWN / ON / IN — identifier le bon phrasal verb</h4></div>
+      <div class="exercise-body">
+        <div id="ex-down-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('down')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('down')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-down-formation"></div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('up',document.querySelectorAll('.module-tab')[1])">← UP / OUT / OFF</button>
+      <button class="btn btn-primary" onclick="showMod('pratique',document.querySelectorAll('.module-tab')[3])">Suivant : Pratique →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 4 — PRATIQUE ══════════════════════════════ -->
+  <div id="mod-pratique" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 4 — Let's practise!</div>
+      <h2>Phrasal verbs en contexte — sans filets</h2>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Application</span><h4>Compléter avec le bon phrasal verb</h4></div>
+      <div class="exercise-body">
+        <div id="ex-prat-appli"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkAppli('prat')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetAppli('prat')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-prat-appli"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Thème grammatical</span><h4>Traduire en utilisant les phrasal verbs ou leurs équivalents formels</h4></div>
+      <div class="exercise-body">
+        <div id="ex-prat-theme"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="revealTheme('prat')">Voir les corrections</button>
+          <button class="btn btn-ghost" onclick="resetTheme('prat')">Recommencer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('down',document.querySelectorAll('.module-tab')[2])">← DOWN / ON / IN</button>
+      <span></span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const DATA = {
+  principe: {
+    formation: [
+      {q:"Un phrasal verb séparable avec un pronom COD — où va le pronom ?",opts:["Après la particule","Avant le verbe","Entre le verbe et la particule","N'importe où"],ans:2},
+      {q:"'She turned off the light.' — peut-on dire 'She turned the light off.' ?",opts:["Non, jamais","Oui, le PV est séparable","Non, le PV est inséparable","Oui, mais seulement avec un pronom"],ans:1},
+      {q:"'Look after' est inséparable. Laquelle est correcte ?",opts:["She looks her children after.","She looks after her children.","She looks after them. / She looks her after.","She looks after her children. / She looks after them."],ans:3},
+      {q:"Quel est l'équivalent formel de 'give up' dans un essai ?",opts:["stop","abandon / renounce","finish","refuse"],ans:1},
+      {q:"Quel est l'équivalent formel de 'carry out' ?",opts:["do / make","implement / conduct","finish","manage"],ans:1},
+      {q:"La particule UP exprime souvent :",opts:["Diminution, arrêt","Achèvement, intensification","Séparation, départ","Continuation"],ans:1},
+      {q:"La particule OFF exprime souvent :",opts:["Achèvement","Révélation","Séparation, arrêt, départ","Ascension"],ans:2},
+      {q:"Les phrasal verbs appartiennent plutôt à quel registre ?",opts:["Très soutenu, académique","Courant à familier","Exclusivement oral","Journalistique formel"],ans:1},
+    ]
+  },
+  up: {
+    formation: [
+      {q:"'Elle a abandonné le projet.' → phrasal verb ?",opts:["give out","give in","give up","give away"],ans:2},
+      {q:"'Il a trouvé une solution brillante.' → phrasal verb ?",opts:["come up","come across","come up with","come out"],ans:2},
+      {q:"'Women make up 40% of the workforce.' — make up signifie ici :",opts:["Inventer","Constituer, former","Se maquiller","Compenser"],ans:1},
+      {q:"'The government set up a new commission.' — set up signifie :",opts:["Démanteler","Créer, établir","Déranger","Installer temporairement"],ans:1},
+      {q:"'They ended up losing the election.' — ended up signifie :",opts:["Terminèrent / conclurent","Finirent par","Renoncèrent à","Planifiaient de"],ans:1},
+      {q:"'She pointed out a major flaw.' — point out signifie :",opts:["Pointer du doigt (physiquement)","Ignorer","Signaler, attirer l'attention sur","Créer"],ans:2},
+      {q:"'The company ran out of options.' — ran out of signifie :",opts:["Quitta ses options","Manqua d'options, épuisa ses options","Créa de nouvelles options","Expliqua ses options"],ans:1},
+      {q:"Quel est l'équivalent formel de 'find out' ?",opts:["to know","to discover / to learn","to find","to search"],ans:1},
+    ]
+  },
+  down: {
+    formation: [
+      {q:"'Negotiations broke down after three days.' — broke down signifie :",opts:["Progressèrent rapidement","S'effondrèrent / échouèrent","Furent annulées","Reprirent"],ans:1},
+      {q:"'We need to cut down on carbon emissions.' — cut down on signifie :",opts:["Augmenter","Mesurer","Réduire, diminuer","Supprimer totalement"],ans:2},
+      {q:"'Economic growth has slowed down.' — slowed down signifie :",opts:["Accéléré","Cessé complètement","Ralenti","Recommencé"],ans:2},
+      {q:"'The government gave in to public pressure.' — gave in signifie :",opts:["Résista","Céda, capitula","Ignora","Augmenta"],ans:1},
+      {q:"'The crisis resulted in massive job losses.' — resulted in signifie :",opts:["Fut causée par","Entraîna, aboutit à","Fut évitée grâce à","Mena à des gains"],ans:1},
+      {q:"'She went through a difficult period.' — went through signifie :",opts:["Évita","Traversa, vécut","Accéléra","Ignora"],ans:1},
+      {q:"'It took years to get over the crisis.' — get over signifie :",opts:["Aggraver","Se souvenir de","Surmonter, se remettre de","Analyser"],ans:2},
+      {q:"Quel est l'équivalent formel de 'carry on' ?",opts:["to stop","to continue / to persist","to succeed","to manage"],ans:1},
+    ]
+  },
+  prat: {
+    appli: [
+      {fr:"The government eventually ___ ___ the policy after years of resistance. [céda à la pression]",hint:"gave in to (céder à)",ans:"gave in to",accept:["gave in"]},
+      {fr:"Scientists ___ ___ that the vaccine was effective. [découvrirent]",hint:"found out (découvrir)",ans:"found out",accept:["found out"]},
+      {fr:"The crisis ___ ___ widespread unemployment across the country. [entraîna]",hint:"resulted in (entraîner)",ans:"resulted in",accept:["resulted in"]},
+      {fr:"She ___ ___ an innovative solution to the problem. [trouva / proposa]",hint:"came up with (trouver une idée)",ans:"came up with",accept:["came up with"]},
+      {fr:"The company ___ ___ 300 workers during the recession. [licencia]",hint:"laid off (licencier)",ans:"laid off",accept:["laid off"]},
+      {fr:"Inequalities ___ ___ a significant proportion of social tensions. [constituent]",hint:"make up (constituer)",ans:"make up",accept:["make up"]},
+      {fr:"The country ___ ___ a period of profound political instability. [traversa]",hint:"went through (traverser/subir)",ans:"went through",accept:["went through"]},
+      {fr:"The minister ___ ___ the possibility of further tax increases. [exclut]",hint:"ruled out (exclure)",ans:"ruled out",accept:["ruled out"]},
+    ],
+    theme: [
+      {fr:"Le gouvernement a finalement renoncé à ses plans de réforme.",ans:"The government finally gave up its reform plans. / The government eventually abandoned its reform plans."},
+      {fr:"Les négociations ont échoué après trois jours de discussions.",ans:"Negotiations broke down after three days of talks."},
+      {fr:"La crise financière a entraîné des pertes d'emplois massives.",ans:"The financial crisis resulted in massive job losses. / The financial crisis led to massive unemployment."},
+      {fr:"Il faut réduire les émissions de carbone de toute urgence.",ans:"We need to cut down on carbon emissions urgently."},
+      {fr:"Le rapport signale trois problèmes majeurs.",ans:"The report points out three major issues. / The report highlights three major issues."},
+      {fr:"L'entreprise a créé une nouvelle division dédiée à l'innovation.",ans:"The company set up a new division dedicated to innovation."},
+      {fr:"L'économie du pays compte largement sur les exportations.",ans:"The country's economy relies heavily on exports."},
+      {fr:"Elle a finalement surmonté les difficultés et obtenu le poste.",ans:"She eventually got over the difficulties and got the job. / She finally overcame the difficulties and secured the position."},
+    ]
+  }
+};
+
+function showMod(mod,triggerEl){
+  document.querySelectorAll('.module-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.module-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('mod-'+mod).classList.add('active');
+  if(triggerEl){
+    if(triggerEl.classList.contains('module-tab')) triggerEl.classList.add('active');
+    else{const idx=['principe','up','down','pratique'].indexOf(mod);document.querySelectorAll('.module-tab')[idx].classList.add('active');triggerEl.classList.add('active')}
+  }
+  return false;
+}
+
+function renderFormation(mod){
+  const c=document.getElementById('ex-'+mod+'-formation');
+  if(!c||c.dataset.rendered) return; c.dataset.rendered='1';
+  c.innerHTML=DATA[mod].formation.map((item,i)=>`
+    <div class="quiz-item"><div class="q-num">Question ${i+1}</div><div class="q-text">${item.q}</div>
+    <div class="mcq-options">${item.opts.map((o,j)=>`<label class="mcq-opt" data-q="${i}" data-opt="${j}" onclick="selectMcq(this)"><span>${o}</span></label>`).join('')}</div>
+    <div class="feedback" id="fb-${mod}-formation-${i}"></div></div>`).join('');
+}
+
+function renderAppli(mod){
+  const c=document.getElementById('ex-'+mod+'-appli');
+  if(!c||c.dataset.rendered) return; c.dataset.rendered='1';
+  c.innerHTML=DATA.prat.appli.map((item,i)=>`
+    <div class="quiz-item"><div class="q-num">Phrase ${i+1}</div>
+    <div class="q-text">${item.fr}</div>
+    <div class="q-hint">💭 ${item.hint}</div>
+    <input class="blank-input" id="appli-prat-${i}" placeholder="phrasal verb…" autocomplete="off" spellcheck="false" style="min-width:180px">
+    <div class="feedback" id="fb-prat-appli-${i}"></div></div>`).join('');
+}
+
+function renderTheme(mod){
+  const c=document.getElementById('ex-'+mod+'-theme');
+  if(!c||c.dataset.rendered) return; c.dataset.rendered='1';
+  c.innerHTML=DATA[mod].theme.map((item,i)=>`
+    <div class="quiz-item"><div class="q-num">Phrase ${i+1}</div>
+    <div class="q-text" style="font-style:italic;color:var(--ink2)">${item.fr}</div>
+    <textarea class="theme-input" id="theme-${mod}-${i}" placeholder="Ta traduction…" rows="2"></textarea>
+    <div class="feedback" id="fb-${mod}-theme-${i}"></div></div>`).join('');
+}
+
+function selectMcq(el){
+  document.querySelectorAll(`[data-q="${el.dataset.q}"]`).forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function checkFormation(mod){
+  const items=DATA[mod].formation; let correct=0;
+  items.forEach((item,i)=>{
+    const opts=document.querySelectorAll(`[data-q="${i}"]`);
+    const fb=document.getElementById('fb-'+mod+'-formation-'+i);
+    let chosen=null; opts.forEach(o=>{if(o.classList.contains('selected')) chosen=parseInt(o.dataset.opt)});
+    opts.forEach(o=>o.classList.remove('correct','incorrect'));
+    if(chosen===null){fb.className='feedback show ko';fb.innerHTML='Sélectionne une réponse.';return}
+    if(chosen===item.ans){opts[chosen].classList.add('correct');fb.className='feedback show ok';fb.innerHTML='✓ Correct !';correct++}
+    else{opts[chosen].classList.add('incorrect');opts[item.ans].classList.add('correct');fb.className='feedback show ko';fb.innerHTML=`✗ Réponse correcte : <span class="al">${item.opts[item.ans]}</span>`}
+  });
+  showScore('score-'+mod+'-formation',correct,items.length); updateProgress();
+}
+
+function checkAppli(mod){
+  const items=DATA.prat.appli; let correct=0;
+  items.forEach((item,i)=>{
+    const input=document.getElementById('appli-prat-'+i);
+    const fb=document.getElementById('fb-prat-appli-'+i);
+    const val=input.value.trim().toLowerCase().replace(/['']/g,"'");
+    const ok=item.accept.some(a=>val.includes(a.toLowerCase()));
+    if(ok){input.className='blank-input correct';fb.className='feedback show ok';fb.innerHTML='✓ Correct !';correct++}
+    else{input.className='blank-input incorrect';fb.className='feedback show ko';fb.innerHTML=`✗ Réponse attendue : <span class="al">${item.ans}</span>`}
+  });
+  showScore('score-prat-appli',correct,items.length); updateProgress();
+}
+
+function revealTheme(mod){
+  DATA[mod].theme.forEach((item,i)=>{
+    const fb=document.getElementById('fb-'+mod+'-theme-'+i);
+    fb.className='feedback show ok';
+    fb.innerHTML=`<span class="al">Correction :</span> ${item.ans}`;
+  });
+}
+
+function resetFormation(mod){const c=document.getElementById('ex-'+mod+'-formation');c.dataset.rendered='';renderFormation(mod);document.getElementById('score-'+mod+'-formation').className='score-block'}
+function resetAppli(mod){const c=document.getElementById('ex-'+mod+'-appli');c.dataset.rendered='';renderAppli(mod);document.getElementById('score-prat-appli').className='score-block'}
+function resetTheme(mod){const c=document.getElementById('ex-'+mod+'-theme');c.dataset.rendered='';renderTheme(mod)}
+
+function showScore(id,correct,total){
+  const el=document.getElementById(id); if(!el)return;
+  const pct=Math.round(correct/total*100);
+  const msg=pct>=80?'🎉 Excellent !':pct>=60?'👍 Pas mal !':'💪 Relis le cours.';
+  el.className='score-block show';
+  el.innerHTML=`<div class="score-number">${correct}/${total}</div><div class="score-label">${pct}%</div><div class="score-msg">${msg}</div>`;
+}
+
+function updateProgress(){
+  const ok=document.querySelectorAll('.feedback.ok').length;
+  const total=8+8+8+8+8;
+  const pct=Math.min(100,Math.round(ok/total*100));
+  document.getElementById('globalProgress').style.width=pct+'%';
+  document.getElementById('progressLabel').textContent=pct+'%';
+}
+
+window.onload=function(){
+  ['principe','up','down'].forEach(m=>renderFormation(m));
+  renderAppli('prat'); renderTheme('prat');
+};
+</script>
+</body>
+</html>
